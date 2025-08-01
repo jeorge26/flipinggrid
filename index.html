@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: rgb(156, 156, 109);
+        font-family: Arial, sans-serif;
+
+    }
+    .main{
+        display: grid;
+        gap: 10px;
+        padding: 10px;
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+        width: 700px;
+        height: 600px;
+    }
+    .box{
+        background-color: rgb(165, 127, 80);
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        border-radius: 18px;
+        perspective: 10000px;
+        position: relative;
+    }
+    .box1{
+        grid-row: 1/4;
+        grid-column: 1/2;
+    }
+    .flip-box{
+        transition: transform 0.9s;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        border-radius: 18px;
+        position: relative;
+    }
+    .front{
+        position: absolute;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .back{
+         position: absolute;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+    }
+    .front{
+        font-weight: bold;
+        text-align: center;
+    }
+    .back{
+        background-color: rgb(69, 120, 150);
+        color: rgb(26, 25, 24);
+        transform: rotateY(180deg);
+    }
+    .flipped .flip-box{
+        transform: rotateY(180deg);
+    }
+    @media (hover:hover){
+        .box1:hover .flip-box{
+            transform: rotateY(180deg);
+        }
+    }
+    .box2{
+        background-color: blueviolet;
+        grid-row: 1/3;
+        grid-column: 2/4;
+    }
+    .aa{
+        transition: transform 0.9s;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        border-radius: 18px;
+        position: relative;
+    }
+    .bb{
+     position: absolute;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .cc{
+       position: absolute;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    } 
+   .bb{
+        font-weight: bold;
+    }
+    .cc{
+        background-color: rgb(69, 120, 150);
+        color: rgb(26, 25, 24);
+        transform: rotateY(180deg);
+    }
+    .flipped .aa{
+        transform: rotateY(180deg);
+    }
+    @media (hover:hover){
+        .box2:hover .aa{
+            transform: rotateY(180deg);
+        }
+    }
+    .box3{
+        background-color: rgb(80, 173, 138);
+        grid-row: 1/5;
+        grid-column: 4/5;
+    }
+    .dd{
+        transition: transform 0.9s;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        border-radius: 18px;
+        position: relative;
+    }
+    .ee{
+        position: absolute;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .ff{
+         position: absolute;
+         text-align: center;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .ee{
+        font-weight: bold;
+    }
+    .ff{
+        background-color: rgb(69, 120, 150);
+        color: rgb(26, 25, 24);
+        transform: rotateY(180deg);
+    }
+    .flipped .dd{
+        transform: rotateY(180deg);
+    }
+    @media (hover:hover){
+        .box3:hover .dd{
+            transform: rotateY(180deg);
+        }
+    }
+    .box4{
+        background-color: rgb(136, 46, 76);
+        grid-row: 4/7;
+        grid-column: 1/2;
+    }
+    .gg{
+        transition: transform 0.9s;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        border-radius: 18px;
+        position: relative;
+    }
+    .hh{
+        position: absolute;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .ii{
+         position: absolute;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .hh{
+        font-weight: bold;
+    }
+    .ii{
+        background-color: rgb(69, 120, 150);
+        color: rgb(26, 25, 24);
+        transform: rotateY(180deg);
+    }
+    .flipped .gg{
+        transform: rotateY(180deg);
+    }
+    @media (hover:hover){
+        .box4:hover .gg{
+            transform: rotateY(180deg);
+        }
+    }
+    .box5{
+        background-color: rgb(163, 116, 46);
+        grid-row: 3/5;
+        grid-column: 2/3;
+    }
+    .jj{
+        transition: transform 0.9s;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        border-radius: 18px;
+        position: relative;
+    }
+    .kk{
+        position: absolute;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .ll{
+         position: absolute;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .kk{
+        font-weight: bold;
+    }
+    .ll{
+        background-color: rgb(69, 120, 150);
+        color: rgb(26, 25, 24);
+        transform: rotateY(180deg);
+    }
+    .flipped .jj{
+        transform: rotateY(180deg);
+    }
+    @media (hover:hover){
+        .box5:hover .jj{
+            transform: rotateY(180deg);
+        }
+    }
+    .box6{
+        background-color: rgb(39, 134, 75);
+        grid-row: 3/5;
+        grid-column: 3/4;
+    }
+    .mm{
+        transition: transform 0.9s;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        border-radius: 18px;
+        position: relative;
+    }
+    .nn{
+        position: absolute;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .oo{
+         position: absolute;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .nn{
+        font-weight: bold;
+    }
+    .oo{
+        background-color: rgb(69, 120, 150);
+        color: rgb(26, 25, 24);
+        transform: rotateY(180deg);
+    }
+    .flipped .mm{
+        transform: rotateY(180deg);
+    }
+    @media (hover:hover){
+        .box6:hover .mm{
+            transform: rotateY(180deg);
+        }
+    }
+    .box7{
+        background-color: rgb(78, 34, 41);
+        grid-row: 5/7;
+        grid-column: 2/3;
+    }
+    .pp{
+        transition: transform 0.9s;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        border-radius: 18px;
+        position: relative;
+    }
+    .qq{
+        position: absolute;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .rr{
+         position: absolute;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .qq{
+        font-weight: bold;
+    }
+    .rr{
+        background-color: rgb(69, 120, 150);
+        color: rgb(26, 25, 24);
+        transform: rotateY(180deg);
+    }
+    .flipped .pp{
+        transform: rotateY(180deg);
+    }
+    @media (hover:hover){
+        .box7:hover .pp{
+            transform: rotateY(180deg);
+        }
+    }
+    .box8{
+        background-color: rgb(88, 77, 38);
+        grid-row: 5/7;
+        grid-column: 3/5;
+    }
+    .ss{
+        transition: transform 0.9s;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        border-radius: 18px;
+        position: relative;
+    }
+    .tt{
+        position: absolute;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .uu{
+         position: absolute;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+    .tt{
+        font-weight: bold;
+    }
+    .uu{
+        background-color: rgb(69, 120, 150);
+        color: rgb(26, 25, 24);
+        transform: rotateY(180deg);
+    }
+    .flipped .ss{
+        transform: rotateY(180deg);
+    }
+    @media (hover:hover){
+        .box8:hover .ss{
+            transform: rotateY(180deg);
+        }
+    }
+
+</style>
+<body>
+    <div class="main">
+        <div class="box box1">
+            <div class="flip-box">
+                <div class="front">TURN THE CARD!</div>
+                <div class="back">Lorem ipsum dolor sit amet consectetur adipisicing elit!</div>
+            </div>
+        </div>
+                <div class="box box2">
+            <div class="aa">
+                <div class="bb">CLICK ME!</div>
+                <div class="cc">Lorem ipsum dolor sit amet consectetur adipisicing elit!</div>
+            </div>
+        </div>
+                <div class="box box3">
+            <div class="dd">
+                <div class="ee">LOOK BACK!</div>
+                <div class="ff">Lorem ipsum dolor sit amet consectetur adipisicing elit!</div>
+            </div>
+        </div>
+                <div class="box box4">
+            <div class="gg">
+                <div class="hh">CLICK ME!</div>
+                <div class="ii">Lorem ipsum dolor sit amet consectetur adipisicing elit!</div>
+            </div>
+        </div>
+                <div class="box box5">
+            <div class="jj">
+                <div class="kk">CLICK ME!</div>
+                <div class="ll">Lorem ipsum dolor sit amet consectetur adipisicing elit!</div>
+            </div>
+        </div>
+                <div class="box box6">
+            <div class="mm">
+                <div class="nn">LOOK AT ME!</div>
+                <div class="oo">Lorem ipsum dolor sit amet consectetur adipisicing elit!</div>
+            </div>
+        </div>
+                <div class="box box7">
+            <div class="pp">
+                <div class="qq">OPEN ME!</div>
+                <div class="rr">Lorem ipsum dolor sit amet consectetur adipisicing elit!</div>
+            </div>
+        </div>
+                <div class="box box8">
+            <div class="ss">
+                <div class="tt">LEARN ME!</div>
+                <div class="uu">Lorem ipsum dolor sit amet consectetur adipisicing elit!</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
